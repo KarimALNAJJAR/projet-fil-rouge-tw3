@@ -1,0 +1,33 @@
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.sqlite
+*.db
+prisma/dev.db
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Coverage
+coverage/
