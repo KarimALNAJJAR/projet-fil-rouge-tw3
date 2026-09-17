@@ -1,26 +1,21 @@
-# Séance 1 — Jeudi 10 septembre 2026 · Outillage et versionnage
+# Séance 2 — Jeudi 17 septembre 2026 · JavaScript moderne et asynchrone
 
 ## Objectifs de la séance
-- Configurer son poste (Node.js, pnpm, éditeur).
-- Versionner proprement avec Git (brancches, fusion, commit signé).
-- Comprendre le rôle du gestionnaire de paquets (pnpm/npm).
+- Maitriser `Promise`, `async`/`await`, la gestion d'erreurs et `fetch`.
+- Consommer une API publique et afficher des données avec gestion des erreurs reseau.
 
-## Ce qui a été posé dans ce dépôt
-- `package.json` : métadonnées du projet, scripts (`build`, `start`, `type-check`).
-- `tsconfig.json` : configuration TypeScript en mode **strict** (le typage strict
-  est activé dès le départ, voir `strict: true`).
-- `.prettierrc` / `.npmrc` : formatage et configuration du gestionnaire de paquets.
-- `src/` : structure initiale (dossiers `tasks/` et `data/` vides, remplis séance par séance).
+## Ce qui a ete ajoute
+- `src/data/fetchTodos.ts` : fonction `fetchTodos()` qui interroge une API publique
+  (jsonplaceholder) avec `fetch` + `async/await`, et gere les erreurs reseau et HTTP.
+- `src/index.ts` : appel de `fetchTodos()` au demarrage, avec un `try/catch` et un
+  message clair en cas d'echec.
 
-## Commandes vues en séance
-    # initialiser un dépôt
-    git init
+## Points de vigilance
+- Toujours verifier `response.ok` avant de parser le JSON (une 404 ne leve pas
+  d'exception `fetch`).
+- `fetch` ne gere que les erreurs reseau, pas les codes HTTP >= 400.
 
-    # créer une dépendance de dev et l'écrire dans package.json
-    pnpm add -D typescript
-
-    # compiler / vérifier les types
-    pnpm run type-check
-
-## Livrable
-Dépôt fil rouge créé avec un `README`, un `PLANNING`, et un premier commit.
+## Commandes
+    pnpm run type-check     # verifier les types
+    pnpm exec tsx src/index.ts   # executer sans compiler (si tsx installe)
+    node --experimental-strip-types src/index.ts   # Node 22 peut executer du TS
