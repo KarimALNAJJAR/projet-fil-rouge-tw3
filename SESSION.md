@@ -1,21 +1,24 @@
-# Séance 2 — Jeudi 17 septembre 2026 · JavaScript moderne et asynchrone
+# Séance 3 — Jeudi 24 septembre 2026 · TypeScript : bases
 
 ## Objectifs de la séance
-- Maitriser `Promise`, `async`/`await`, la gestion d'erreurs et `fetch`.
-- Consommer une API publique et afficher des données avec gestion des erreurs reseau.
+- Installer et configurer `tsc`.
+- Typer variables, fonctions, objets et unions.
+- Convertir un script JavaScript en TypeScript strict.
 
-## Ce qui a ete ajoute
-- `src/data/fetchTodos.ts` : fonction `fetchTodos()` qui interroge une API publique
-  (jsonplaceholder) avec `fetch` + `async/await`, et gere les erreurs reseau et HTTP.
-- `src/index.ts` : appel de `fetchTodos()` au demarrage, avec un `try/catch` et un
-  message clair en cas d'echec.
+## Ce qui a ete fait
+- Definition du modele metier `Task` dans `src/tasks/Task.ts` (le coeur du projet
+  fil rouge : une tache a un id, un titre, un statut, une date de creation).
+- `src/tasks/store.ts` : un petit stockage en memoire type (array de `Task`), avec
+  `createTask` / `listTasks`. C'est la premiere vraie "couche donnee" du projet.
+- `src/data/fetchTodos.ts` : le `Todo` public est mappe vers notre `Task` via
+  `toTask()`. On ne melange plus le modele metier et les donnees externes.
+- `tsconfig.json` : `strict: true` (deja en place depuis la séance 1).
 
 ## Points de vigilance
-- Toujours verifier `response.ok` avant de parser le JSON (une 404 ne leve pas
-  d'exception `fetch`).
-- `fetch` ne gere que les erreurs reseau, pas les codes HTTP >= 400.
+- En mode strict, `noUncheckedIndexedAccess` fait que `array[i]` est `T | undefined` :
+  on verifie toujours l'existence avant usage.
+- Preferer des types nominatifs (`type Task = ...`) aux `any`.
 
 ## Commandes
-    pnpm run type-check     # verifier les types
-    pnpm exec tsx src/index.ts   # executer sans compiler (si tsx installe)
-    node --experimental-strip-types src/index.ts   # Node 22 peut executer du TS
+    pnpm run type-check     # tsc --noEmit
+    pnpm run build          # compile vers dist/

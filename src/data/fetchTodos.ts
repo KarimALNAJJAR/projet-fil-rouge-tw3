@@ -1,6 +1,7 @@
-// Séance 2 — consommation d'une API publique avec fetch + async/await.
+// Séance 3 — on mappe le Todo public vers notre modèle métier Task.
+import { createTaskId, type Task } from "../tasks/Task.js";
 
-export interface Todo {
+export interface PublicTodo {
   id: number;
   title: string;
   completed: boolean;
@@ -8,27 +9,29 @@ export interface Todo {
 
 const API_URL = "https://jsonplaceholder.typicode.com/todos";
 
-/**
- * Récupère la liste des tâches depuis une API publique.
- * Lève une erreur explicite en cas de problème réseau ou HTTP.
- */
-export async function fetchTodos(): Promise<Todo[]> {
+export async function fetchPublicTodos(): Promise<PublicTodo[]> {
   let response: Response;
   try {
     response = await fetch(API_URL);
   } catch (cause) {
-    throw new Error(`Impossible de joindre l'API (erreur réseau) : ${String(cause)}`);
+    throw new Error(`Erreur réseau : ${String(cause)}`);
   }
-
   if (!response.ok) {
-    throw new Error(`L'API a répondu avec le statut ${response.status}`);
+    throw new Error(`Statut HTTP inattendu : ${response.status}`);
   }
-
   const data = (await response.json()) as unknown;
   if (!Array.isArray(data)) {
-    throw new Error("Le format de la réponse de l'API est inattendu.");
+    throw new Error("Format de réponse inattendu.");
   }
+  return data.slice(0, 5) as PublicTodo[];
+}
 
-  // On garde les 5 premières tâches pour l'exemple.
-  return data.slice(0, 5) as Todo[];
+/** Convertit un Todo public en Task métier (utile pour amorcer le projet). */
+export function toTask(todo: PublicTodo): Task {
+  return {
+    id: createTaskId(),
+    title: todo.title,
+    status: todo.completed ? "done" : "todo",
+    createdAt: new Date(),
+  };
 }
