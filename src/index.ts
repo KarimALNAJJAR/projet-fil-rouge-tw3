@@ -1,28 +1,23 @@
-// Séance 3 — démonstration du modèle typé.
-import { createTask, listTasks } from "./tasks/store.js";
+// Séance 4 — démonstration du client typé (sans serveur maison pour l'instant).
+import type { Task } from "./tasks/Task.js";
+import { ApiClient, isTask } from "./api/client.js";
 import { formatTask } from "./tasks/Task.js";
-import { fetchPublicTodos, toTask } from "./data/fetchTodos.js";
 
 async function main(): Promise<void> {
-  createTask("Préparer la séance 4");
-  createTask("Relire le cours TypeScript", "doing");
+  // On interroge l'API publique comme "fausse" API Task pour valider le client.
+  const client = new ApiClient<Task>("https://jsonplaceholder.typicode.com/todos");
+  const result = await client.list();
 
-  console.log("Tâches créées en local :");
-  for (const task of listTasks()) {
-    console.log(formatTask(task));
+  if (!result.ok) {
+    console.error("Erreur API :", result.error.message);
+    return;
   }
-
-  try {
-    const publicTodos = await fetchPublicTodos();
-    console.log(`\nExemple d'amorçage depuis l'API : ${publicTodos.length} tâches.`);
-    const first = publicTodos[0];
-    if (first !== undefined) {
-      const seeded = toTask(first);
-      console.log(`Tâche importée : ${formatTask(seeded)}`);
-    }
-  } catch (error) {
-    console.error("Récupération API ignorée :", error instanceof Error ? error.message : error);
+  const [first] = result.data.items;
+  if (first !== undefined && isTask(first)) {
+    // On réutilise le formatage métier sur un objet validé.
+    console.log("Première tâche validée :", formatTask(first));
   }
+  console.log(`Total récupéré : ${result.data.total}`);
 }
 
 main();

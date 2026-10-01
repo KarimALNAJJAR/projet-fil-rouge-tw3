@@ -1,24 +1,24 @@
-# Séance 3 — Jeudi 24 septembre 2026 · TypeScript : bases
+# Séance 4 — Jeudi 1er octobre 2026 · TypeScript : types avances
 
 ## Objectifs de la séance
-- Installer et configurer `tsc`.
-- Typer variables, fonctions, objets et unions.
-- Convertir un script JavaScript en TypeScript strict.
+- Generiques, utility types, type guards.
+- `Promise<T>`, `unknown` dans les `catch`.
 
-## Ce qui a ete fait
-- Definition du modele metier `Task` dans `src/tasks/Task.ts` (le coeur du projet
-  fil rouge : une tache a un id, un titre, un statut, une date de creation).
-- `src/tasks/store.ts` : un petit stockage en memoire type (array de `Task`), avec
-  `createTask` / `listTasks`. C'est la premiere vraie "couche donnee" du projet.
-- `src/data/fetchTodos.ts` : le `Todo` public est mappe vers notre `Task` via
-  `toTask()`. On ne melange plus le modele metier et les donnees externes.
-- `tsconfig.json` : `strict: true` (deja en place depuis la séance 1).
+## Ce qui a ete ajoute
+- `src/api/client.ts` : un **client HTTP generique** `ApiClient<T>` qui sait lister
+  et recuperer des ressources de type `T`. Il utilise :
+  - un **type generique** `T` pour typer la reponse ;
+  - un **type guard** `isTask()` pour valider a l'execution que le JSON recu
+    correspond bien a un `Task` (securite au croisement reseau / modele) ;
+  - `Promise<T>` partout, et `catch (err: unknown)` avec garde `err is Error`.
+- `src/api/types.ts` : utility types (`ApiList<T>`, `ApiError`) pour modeliser les
+  reponses et les erreurs.
+
+Le serveur arrive a la séance 5 : ici on prepare la couche "client/contrat" qui
+servira quand l'API maison existera.
 
 ## Points de vigilance
-- En mode strict, `noUncheckedIndexedAccess` fait que `array[i]` est `T | undefined` :
-  on verifie toujours l'existence avant usage.
-- Preferer des types nominatifs (`type Task = ...`) aux `any`.
-
-## Commandes
-    pnpm run type-check     # tsc --noEmit
-    pnpm run build          # compile vers dist/
+- `catch (err)` est de type `unknown` en TS strict : on ne peut pas faire
+  `err.message` directement. On narrow avec un type guard.
+- Valider les donnees externes (API) avant de les typer : c'est la frontiere
+  de confiance.
