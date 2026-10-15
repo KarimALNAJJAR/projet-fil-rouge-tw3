@@ -1,23 +1,22 @@
-# Séance 5 — Jeudi 8 octobre 2026 · Node.js cote serveur
+# Séance 6 — Jeudi 15 octobre 2026 · Express (creneau 08:00-12:00)
 
 ## Objectifs de la séance
-- Event loop, modules, systeme de fichiers, premier serveur HTTP natif.
-- Servir du JSON et des fichiers statiques, SANS framework.
+- Construire une API avec routage, middlewares et gestion d'erreurs centralisee.
+- Migrer le serveur natif de la séance 5 vers Express.
 
-## Ce qui a ete ajoute
-- `src/server/http.ts` : un serveur HTTP natif (module `http` de Node) qui :
-  - repond du JSON pour les routes `/tasks` (GET) ;
-  - renvoie `404`/`405` corrects ;
-  - lit le corps des requetes POST (le `req` est un ReadableStream).
-- `src/server/nativeServer.ts` : le point de depart `createServer` + ecoute sur un
-  port. On ne depend que de la bibliotheque standard Node.
-- Les taches sont toujours en **memoire** (le store de la séance 3).
+## Ce qui a change
+- `src/server/app.ts` : l'application Express (routes + middleware d'erreur). Le
+  routage `express.Router()` remplace le `if (url === ...)` de la séance 5.
+- `src/server/expressServer.ts` : point de depart `app.listen(...)`.
+- `src/server/http.ts` (natif) est conserve pour reference, mais n'est plus le
+  point de depart. On verra en séance 7 comment organiser les routes.
 
 ## Points de vigilance
-- `req.on("data")` / `req.on("end")` : le corps arrive par morceaux (chunks).
-- Toujours repondre `Content-Type: application/json` et un `statusCode` explicite.
-- Express (séance 6) remplacera ce code par un routeur plus lisible.
+- Express 4 : `express.json()` est un middleware a brancher AVANT les routes pour
+  parser le corps.
+- Une fonction middleware d'erreur a la signature `(err, req, res, next)`.
+- Toujours repondre en JSON via `res.status(...).json(...)`.
 
 ## Commandes
     pnpm run build
-    node dist/server/nativeServer.js     # démarre sur http://localhost:3000
+    node dist/server/expressServer.js
