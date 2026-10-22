@@ -1,0 +1,50 @@
+# Collection de tests de l'API REST (Tâches)
+# Utilisable avec l'extension "REST Client" de VS Code, ou impression dans un
+# client HTTP (curl, Postman, Bruno...). Le serveur doit tourner sur :3000.
+
+@host = http://localhost:3000
+
+### Lister les tâches
+GET {{host}}/tasks
+
+### Créer une tâche
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Préparer la démo REST",
+  "status": "doing"
+}
+
+### Détail d'une tâche (remplacer l'id par celui renvoyé par le POST)
+GET {{host}}/tasks/task_1
+
+### Mettre à jour (remplacement complet)
+PUT {{host}}/tasks/task_1
+Content-Type: application/json
+
+{
+  "title": "Préparer la démo REST (finalisé)",
+  "status": "done"
+}
+
+### Mise à jour partielle
+PATCH {{host}}/tasks/task_1
+Content-Type: application/json
+
+{
+  "status": "doing"
+}
+
+### Supprimer
+DELETE {{host}}/tasks/task_1
+
+### Erreurs attendues
+# 400 : POST sans title
+POST {{host}}/tasks
+Content-Type: application/json
+
+{}
+
+# 404 : GET sur id inconnu
+GET {{host}}/tasks/task_999

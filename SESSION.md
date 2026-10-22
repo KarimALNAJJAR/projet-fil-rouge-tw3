@@ -1,22 +1,24 @@
-# Séance 6 — Jeudi 15 octobre 2026 · Express (creneau 08:00-12:00)
+# Séance 7 — Jeudi 22 octobre 2026 · API REST
 
 ## Objectifs de la séance
-- Construire une API avec routage, middlewares et gestion d'erreurs centralisee.
-- Migrer le serveur natif de la séance 5 vers Express.
+- Concevoir une API coherent, idempotente et documentee.
+- CRUD complet + tests avec un client HTTP.
 
-## Ce qui a change
-- `src/server/app.ts` : l'application Express (routes + middleware d'erreur). Le
-  routage `express.Router()` remplace le `if (url === ...)` de la séance 5.
-- `src/server/expressServer.ts` : point de depart `app.listen(...)`.
-- `src/server/http.ts` (natif) est conserve pour reference, mais n'est plus le
-  point de depart. On verra en séance 7 comment organiser les routes.
+## Ce qui a ete ajoute
+- CRUD complet sur `/tasks` : GET (liste), POST (creer), GET /tasks/:id (detail),
+  PUT /tasks/:id (remplacer), PATCH /tasks/:id (partiel), DELETE /tasks/:id.
+- Codes HTTP corrects : 200, 201, 204, 400, 404, 405, 500.
+- `src/server/routes/tasks.ts` : routeur REST isole (plus propre que tout dans app.ts).
+- `tests/rest.http` : collection de requetes pour tester l'API (VS Code REST Client,
+  ou impression dans un client HTTP type).
+- Le store reste en memoire (la persistance arrive en séance 8).
 
 ## Points de vigilance
-- Express 4 : `express.json()` est un middleware a brancher AVANT les routes pour
-  parser le corps.
-- Une fonction middleware d'erreur a la signature `(err, req, res, next)`.
-- Toujours repondre en JSON via `res.status(...).json(...)`.
+- `204 No Content` pour un DELETE reussi (pas de corps).
+- `404` si la ressource cible n'existe pas (GET/PUT/PATCH/DELETE sur id inconnu).
+- Idempotence : refaire un PUT avec les memes donnees ne change pas le resultat.
 
 ## Commandes
     pnpm run build
     node dist/server/expressServer.js
+    # tester avec : ouvrir tests/rest.http dans VS Code (extension REST Client)
