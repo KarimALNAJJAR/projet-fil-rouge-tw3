@@ -1,24 +1,25 @@
-# Séance 7 — Jeudi 22 octobre 2026 · API REST
+# Séance 8 — Jeudi 5 novembre 2026 · MongoDB
 
 ## Objectifs de la séance
-- Concevoir une API coherent, idempotente et documentee.
-- CRUD complet + tests avec un client HTTP.
+- NoSQL, installation, CRUD, modélisation de documents.
+- Brancher l'API Express de la séance 7 sur une base MongoDB.
 
-## Ce qui a ete ajoute
-- CRUD complet sur `/tasks` : GET (liste), POST (creer), GET /tasks/:id (detail),
-  PUT /tasks/:id (remplacer), PATCH /tasks/:id (partiel), DELETE /tasks/:id.
-- Codes HTTP corrects : 200, 201, 204, 400, 404, 405, 500.
-- `src/server/routes/tasks.ts` : routeur REST isole (plus propre que tout dans app.ts).
-- `tests/rest.http` : collection de requetes pour tester l'API (VS Code REST Client,
-  ou impression dans un client HTTP type).
-- Le store reste en memoire (la persistance arrive en séance 8).
+## Ce qui a change
+- `src/tasks/store.mongo.ts` : STORE Mongo. Il remplace le store memoire par des
+  operations CRUD sur une collection `tasks` (via le driver `mongodb`).
+- `src/tasks/store.memory.ts` : le store memoire de la séance 3-7, conserve pour les
+  tests ou le mode hors-ligne.
+- `src/tasks/repository.ts` : une interface `TaskRepository` + une factory
+  `createTaskRepository()` qui choisit Mongo OU memoire selon `STORAGE=mongo|memory`.
+- `src/server/db.ts` : connexion a MongoDB (URI via `MONGODB_URI`).
+- En dev/test, on utilise `mongodb-memory-server` (Mongo en memoire, sans install
+  systeme) : `src/server/db.memory.ts`.
 
-## Points de vigilance
-- `204 No Content` pour un DELETE reussi (pas de corps).
-- `404` si la ressource cible n'existe pas (GET/PUT/PATCH/DELETE sur id inconnu).
-- Idempotence : refaire un PUT avec les memes donnees ne change pas le resultat.
+## Modele
+`Task` devient un document Mongo : on ajoute `_id` (ObjectId) et on mappe vers notre
+type métier `Task` (sans `_id` côté application).
 
 ## Commandes
-    pnpm run build
-    node dist/server/expressServer.js
-    # tester avec : ouvrir tests/rest.http dans VS Code (extension REST Client)
+    STORAGE=mongo MONGODB_URI=mongodb://localhost:27017 pnpm start
+    # ou, pour tester sans Mongo installé :
+    STORAGE=memory pnpm start
