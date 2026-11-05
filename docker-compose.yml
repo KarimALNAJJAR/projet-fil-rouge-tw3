@@ -1,0 +1,12 @@
+# Séance 8 — base de données MongoDB accessible via Docker.
+# Permet de tester le store Mongo (src/tasks/repository/store.mongo.ts) en conditions réelles.
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+volumes:
+  mongodata:
