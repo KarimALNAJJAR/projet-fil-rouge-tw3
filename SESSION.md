@@ -1,25 +1,22 @@
-# Séance 8 — Jeudi 5 novembre 2026 · MongoDB
+# Séance 9 — Jeudi 12 novembre 2026 · Architecture MVC et ORM
 
 ## Objectifs de la séance
-- NoSQL, installation, CRUD, modélisation de documents.
-- Brancher l'API Express de la séance 7 sur une base MongoDB.
+- Separer routes, controleurs, services et modeles.
+- Comprendre l'apport d'un ORM/ODM (ici le driver Mongo comme "ODM leger").
 
-## Ce qui a change
-- `src/tasks/store.mongo.ts` : STORE Mongo. Il remplace le store memoire par des
-  operations CRUD sur une collection `tasks` (via le driver `mongodb`).
-- `src/tasks/store.memory.ts` : le store memoire de la séance 3-7, conserve pour les
-  tests ou le mode hors-ligne.
-- `src/tasks/repository.ts` : une interface `TaskRepository` + une factory
-  `createTaskRepository()` qui choisit Mongo OU memoire selon `STORAGE=mongo|memory`.
-- `src/server/db.ts` : connexion a MongoDB (URI via `MONGODB_URI`).
-- En dev/test, on utilise `mongodb-memory-server` (Mongo en memoire, sans install
-  systeme) : `src/server/db.memory.ts`.
+## Architecture apres refactor (modele vu en cours)
+- `src/tasks/model/Task.ts` : definition du type metier (modele).
+- `src/tasks/repository/TaskRepository.ts` : interface + factory (la "couche modele/
+  acces donnees"). Deplacee de `src/tasks/` vers `src/tasks/repository/`.
+- `src/tasks/service/TaskService.ts` : la logique metier (valider le titre, choisir
+  le statut par defaut). Les controleurs appellent le service, pas le repository.
+- `src/tasks/controller/TaskController.ts` : fonctions qui lient la requete HTTP au
+  service et formatent la reponse (statuts, erreurs).
+- `src/server/routes/tasks.ts` : ne fait plus que le routage (delegue au controleur).
 
-## Modele
-`Task` devient un document Mongo : on ajoute `_id` (ObjectId) et on mappe vers notre
-type métier `Task` (sans `_id` côté application).
+Avantage : on peut tester le service sans Express, et changer de BDD sans toucher
+au controleur.
 
 ## Commandes
-    STORAGE=mongo MONGODB_URI=mongodb://localhost:27017 pnpm start
-    # ou, pour tester sans Mongo installé :
-    STORAGE=memory pnpm start
+    STORAGE=memory node dist/server/expressServer.js
+    pnpm run type-check
