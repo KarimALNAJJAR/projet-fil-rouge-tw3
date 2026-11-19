@@ -1,6 +1,6 @@
 // Séance 10 — store Prisma (PostgreSQL), branche "prisma" de la factory.
 import { PrismaClient } from "@prisma/client";
-import type { Task, TaskStatus } from "../model/Task.js";
+import type { TaskStatus } from "../model/Task.js";
 import type { TaskRepository } from "./TaskRepository.js";
 
 const STATUS_VALUES: TaskStatus[] = ["todo", "doing", "done"];
