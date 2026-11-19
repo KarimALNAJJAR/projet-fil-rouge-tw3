@@ -1,2 +1,5 @@
 onlyBuiltDependencies:
   - mongodb-memory-server
+  - "@prisma/client"
+  - "@prisma/engines"
+  - prisma

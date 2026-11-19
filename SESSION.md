@@ -1,22 +1,26 @@
-# Séance 9 — Jeudi 12 novembre 2026 · Architecture MVC et ORM
+# Séance 10 — Jeudi 19 novembre 2026 · ORM en pratique et authentification
 
 ## Objectifs de la séance
-- Separer routes, controleurs, services et modeles.
-- Comprendre l'apport d'un ORM/ODM (ici le driver Mongo comme "ODM leger").
+- Schéma Prisma, migrations, CRUD typé.
+- Hachage de mot de passe (bcrypt), sessions et JWT.
+- Inscription, connexion, route protégée.
 
-## Architecture apres refactor (modele vu en cours)
-- `src/tasks/model/Task.ts` : definition du type metier (modele).
-- `src/tasks/repository/TaskRepository.ts` : interface + factory (la "couche modele/
-  acces donnees"). Deplacee de `src/tasks/` vers `src/tasks/repository/`.
-- `src/tasks/service/TaskService.ts` : la logique metier (valider le titre, choisir
-  le statut par defaut). Les controleurs appellent le service, pas le repository.
-- `src/tasks/controller/TaskController.ts` : fonctions qui lient la requete HTTP au
-  service et formatent la reponse (statuts, erreurs).
-- `src/server/routes/tasks.ts` : ne fait plus que le routage (delegue au controleur).
+## Ce qui a ete ajoute
+- `prisma/schema.prisma` : modele `User` + `Task` (PostgreSQL) et `prisma generate`.
+- `src/auth/jwt.ts` : creation/verification de JWT (`jsonwebtoken`) + `requireAuth`
+  middleware Express.
+- `src/auth/password.ts` : hachage/verification bcrypt (`bcryptjs`).
+- `src/auth/UserRepository.ts` : interface + implementation MEMOIRE (pour tester sans
+  Postgres) + fabrique. Un `UserRepositoryPrisma` est esquisse en commentaire pour
+  brancher la vraie BDD en TP.
+- `src/server/routes/auth.ts` : `POST /auth/register`, `POST /auth/login`.
+- `src/server/routes/tasks.ts` : routes `/tasks` désormais protégées par `requireAuth`.
 
-Avantage : on peut tester le service sans Express, et changer de BDD sans toucher
-au controleur.
+## Securite
+- Les mots de passe NE sont JAMAIS renvoyes (on mappe vers `PublicUser`).
+- Le JWT est signe avec `JWT_SECRET` (a definir en env, valeur par defaut en dev).
 
 ## Commandes
+    pnpm prisma generate
+    pnpm prisma migrate dev --name init   # si Postgres disponible
     STORAGE=memory node dist/server/expressServer.js
-    pnpm run type-check

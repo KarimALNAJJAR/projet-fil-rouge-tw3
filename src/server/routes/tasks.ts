@@ -1,4 +1,4 @@
-// Séance 9 — routeur : ne fait que le routage, délègue au contrôleur.
+// Séance 10 — routeur : routage + protection par requireAuth.
 import { Router } from "express";
 import {
   listTasks,
@@ -7,8 +7,11 @@ import {
   updateTask,
   deleteTask,
 } from "../../tasks/controller/TaskController.js";
+import { requireAuth } from "../../auth/jwt.js";
 
 export const tasksRouter = Router();
+
+tasksRouter.use(requireAuth);
 
 tasksRouter.get("/", listTasks);
 tasksRouter.post("/", createTask);
