@@ -1,5 +1,6 @@
-# Séance 8 — base de données MongoDB accessible via Docker.
-# Permet de tester le store Mongo (src/tasks/repository/store.mongo.ts) en conditions réelles.
+# Séance 8 (Mongo) + Séance 10 (Postgres) — bases de donnees via Docker.
+# - mongo : store MongoDB de la séance 8 (STORAGE=mongo)
+# - postgres : store Prisma de la séance 10 (STORAGE=prisma)
 services:
   mongo:
     image: mongo:7
@@ -8,5 +9,17 @@ services:
     volumes:
       - mongodata:/data/db
 
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tw3
+      POSTGRES_PASSWORD: tw3
+      POSTGRES_DB: tw3_tasks
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
 volumes:
   mongodata:
+  pgdata:

@@ -2,6 +2,7 @@
 import type { Task, TaskStatus } from "../model/Task.js";
 import { memoryStore } from "./store.memory.js";
 import { createMongoStore } from "./store.mongo.js";
+import { createPrismaStore } from "./store.prisma.js";
 
 export interface TaskRepository {
   listTasks(): Promise<readonly Task[]>;
@@ -18,6 +19,8 @@ export async function getTaskRepository(): Promise<TaskRepository> {
   const storage = process.env["STORAGE"] ?? "memory";
   if (storage === "mongo") {
     repository = await createMongoStore();
+  } else if (storage === "prisma") {
+    repository = await createPrismaStore();
   } else {
     repository = {
       listTasks: async () => memoryStore.listTasks(),
