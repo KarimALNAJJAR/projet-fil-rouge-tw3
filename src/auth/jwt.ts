@@ -20,6 +20,7 @@ export function verifyToken(token: string): JwtPayload {
 }
 
 // Extension du type Request pour porter l'utilisateur authentifié.
+/* eslint-disable @typescript-eslint/no-namespace */
 declare global {
   namespace Express {
     interface Request {

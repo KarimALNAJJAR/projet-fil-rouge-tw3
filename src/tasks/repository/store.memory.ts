@@ -1,4 +1,4 @@
-// Séance 9 — store en mémoire (fallback / tests), dans la couche repository.
+// Séance 9/11 — store en mémoire (fallback / tests), dans la couche repository.
 import type { Task, TaskStatus } from "../model/Task.js";
 
 const tasks: Task[] = [];
@@ -30,3 +30,8 @@ export const memoryStore = {
     return true;
   },
 };
+
+/** Réinitialise le store (utile pour les tests). */
+export function resetMemoryStore(): void {
+  tasks.length = 0;
+}
