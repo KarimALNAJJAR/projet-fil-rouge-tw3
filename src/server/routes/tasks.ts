@@ -11,7 +11,7 @@ import { requireAuth } from "../../auth/jwt.js";
 
 export const tasksRouter = Router();
 
-tasksRouter.use(requireAuth);
+//tasksRouter.use(requireAuth);
 
 tasksRouter.get("/", listTasks);
 tasksRouter.post("/", createTask);

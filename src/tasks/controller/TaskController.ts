@@ -32,7 +32,8 @@ export async function createTask(req: Request, res: Response): Promise<void> {
 export async function getTask(req: Request, res: Response): Promise<void> {
   const svc = await getService();
   try {
-    res.json(await svc.getById(req.params.id ?? ""));
+    const task = await svc.getById(req.params.id ?? "");
+    res.json({ ...task, author: "Kloks" });
   } catch (err) {
     sendNotFound(err, res);
   }
