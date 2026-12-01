@@ -16,7 +16,7 @@ export const tasksRouter = Router();
 tasksRouter.get("/", listTasks);
 tasksRouter.post("/", createTask);
 tasksRouter.get("/version", (rec,res) => res.json({ "version": "1.0.0" }));
-tasksRouter.get("/health", (rec,res) => res.json({ "status": "healthy" }));
+tasksRouter.get("/health", (rec,res) => res.json({ "status": "ok" , "timestamp": "2026"}));
 tasksRouter.get("/:id", getTask);
 tasksRouter.put("/:id", updateTask);
 tasksRouter.patch("/:id", updateTask);

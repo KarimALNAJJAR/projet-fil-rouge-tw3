@@ -33,7 +33,7 @@ export async function getTask(req: Request, res: Response): Promise<void> {
   const svc = await getService();
   try {
     const task = await svc.getById(req.params.id ?? "");
-    res.json({ ...task, author: "Kloks" });
+    res.json({ ...task, author: "Kloks", priority: "normal" });
   } catch (err) {
     sendNotFound(err, res);
   }
