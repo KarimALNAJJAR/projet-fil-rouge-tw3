@@ -1,25 +1,27 @@
-# Séance 8 (Mongo) + Séance 10 (Postgres) — bases de donnees via Docker.
-# - mongo : store MongoDB de la séance 8 (STORAGE=mongo)
-# - postgres : store Prisma de la séance 10 (STORAGE=prisma)
+# Séance 12 — orchestration API + Postgres (Prisma).
 services:
-  mongo:
-    image: mongo:7
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongodata:/data/db
-
-  postgres:
+  db:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: tw3
       POSTGRES_PASSWORD: tw3
       POSTGRES_DB: tw3_tasks
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      PORT: "3000"
+      STORAGE: "prisma"
+      DATABASE_URL: "postgresql://tw3:tw3@db:5432/tw3_tasks?schema=public"
+      JWT_SECRET: "change-me-in-prod"
+    ports:
+      - "3000:3000"
 
 volumes:
-  mongodata:
   pgdata:
